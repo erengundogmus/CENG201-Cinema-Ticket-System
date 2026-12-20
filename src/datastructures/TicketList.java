@@ -33,8 +33,27 @@ public class TicketList {
         return size;
     }
 
-    /* checks if the list empty*/
+    /* check if the list empty*/
     public boolean isEmpty() {
         return head == null;
+    }
+
+    /*add new ticket end of the list*/
+
+    public void addTicket(Ticket t) {
+        
+        if (t == null) {
+            return;
+        }
+        
+        Node newNode = new Node(t);
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
+        } else {
+            tail.next = newNode;
+            tail = newNode;
+        }
+        size++;
     }
 }
