@@ -56,4 +56,19 @@ public class TicketList {
         }
         size++;
     }
+
+    /*search list by ticket id then return the ticket or null*/
+    
+    public Ticket findTicket(int id) {
+        
+        Node current = head;
+        while (current != null) {
+            if (current.data.getTicketId() == id) {
+                return current.data;
+            }
+            current = current.next;
+        
+        }
+        return null;
+    }
 }
