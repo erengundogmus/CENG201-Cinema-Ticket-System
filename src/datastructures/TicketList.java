@@ -11,8 +11,8 @@ public class TicketList {
         
         Node(Ticket data) {
             
-            this.data = data;
-            this.next = null;
+            this.data =data;
+            this.next =null;
         
         }
     }
@@ -23,9 +23,9 @@ public class TicketList {
 
     /* it creates empty ticket list*/
     public TicketList() {
-        head = null;
-        tail = null;
-        size = 0;
+        head =null;
+        tail =null;
+        size =0;
     }
 
     /*number of tickets are in the list */
@@ -48,11 +48,11 @@ public class TicketList {
         
         Node newNode = new Node(t);
         if (head == null) {
-            head = newNode;
-            tail = newNode;
+            head =newNode;
+            tail =newNode;
         } else {
-            tail.next = newNode;
-            tail = newNode;
+            tail.next =newNode;
+            tail =newNode;
         }
         size++;
     }
@@ -63,11 +63,45 @@ public class TicketList {
         
         Node current = head;
         while (current != null) {
-            if (current.data.getTicketId() == id) {
+            if (current.data.getTicketId() ==  id) {
                 return current.data;
             }
             current = current.next;
         
+        }
+        return null;
+    }
+
+    /*remove ticket and return it return null if ticket doesn't exists */
+    public Ticket removeTicket(int id) {
+        if (head ==  null) {
+            return null;
+        }
+
+        if (head.data.getTicketId() == id) {
+            Ticket removed = head.data;
+            head = head.next;
+            if (head == null) {
+                tail =null;
+            }
+            size--;
+            return removed;
+        }
+
+        Node previous = head;
+        Node current = head.next;
+        
+        while (current != null) {
+            if (current.data.getTicketId() == id) {
+                previous.next = current.next;
+                if (current == tail) {
+                    tail =previous;
+                }
+                size--;
+                return current.data;
+            }
+            previous =current;
+            current =current.next;
         }
         return null;
     }
