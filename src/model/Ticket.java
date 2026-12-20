@@ -17,4 +17,28 @@ public class Ticket {
         this.seatNumber = seatNumber;
         this.showTime = showTime;
     }
+
+    /*getters for ticket infos*/
+    public int getTicketId() {
+        return ticketId;
+    }
+    public String getCustomerName() {
+        return customerName;
+    }
+    public String getMovieName() {
+        return movieName;
+    }
+    public String getSeatNumber() {
+        return seatNumber;
+    }
+    public String getShowTime() {
+        return showTime;
+    }
+
+    /*returns all ticket info in formattedd line */
+    @Override
+    public String toString() {
+        return String.format("Ticket %d: %s, %s, seat %s, %s",
+                ticketId, customerName, movieName, seatNumber, showTime);
+}
 }
