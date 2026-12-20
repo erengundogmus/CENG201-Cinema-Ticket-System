@@ -1,0 +1,40 @@
+package datastructures;
+
+import model.Ticket;
+
+/*singly linked list that keeps the active ticket reservations */
+public class TicketList {
+
+    private static class Node {
+        Ticket data;
+        Node next;
+        
+        Node(Ticket data) {
+            
+            this.data = data;
+            this.next = null;
+        
+        }
+    }
+
+    private Node head;
+    private Node tail;
+    private int size;
+
+    /* it creates empty ticket list*/
+    public TicketList() {
+        head = null;
+        tail = null;
+        size = 0;
+    }
+
+    /*number of tickets are in the list */
+    public int size() {
+        return size;
+    }
+
+    /* checks if the list empty*/
+    public boolean isEmpty() {
+        return head == null;
+    }
+}
