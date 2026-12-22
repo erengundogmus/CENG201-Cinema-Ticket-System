@@ -1,0 +1,36 @@
+package datastructures;
+
+import model.CancellationRecord;
+
+/*stack built on a linked listt the last cancellation is on top*/
+public class CancellationStack {
+
+    /*hold a cancellation record and link to the node below */
+    private static class Node {
+        CancellationRecord data;
+        Node next;
+
+        Node(CancellationRecord data) {
+            this.data =data;
+            this.next =null;
+        }
+    }
+
+    /*recent  cancellation */
+    private Node top;
+    private int size;
+
+    /*create cancellation stack */
+    public CancellationStack() {
+        top =null;
+        size =0;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return top ==null;
+    }
+}
