@@ -45,4 +45,20 @@ public class SeatQueue {
         }
         size++;
     }
+
+    
+    /* removea and returns the first request*/
+    public SeatRequest dequeue() {
+        if (front == null) {
+            return null;
+        }
+        SeatRequest first = front.data;
+        front = front.next;
+        if (front == null) {
+            rear =null;
+        }
+
+        size--;
+        return first;
+    }
 }
