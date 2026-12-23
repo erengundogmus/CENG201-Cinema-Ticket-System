@@ -66,4 +66,20 @@ public class SeatQueue {
     public int size() {
         return size;
     }
+
+    /*printing all waiting requests from queue*/
+    public void printQueue() {
+        if (front == null) {
+            System.out.println("There are no waiting requests.");
+            return;
+        }
+        Node current =front;
+        int position =1;
+        while (current != null) {
+            System.out.println(position + ". " + current.data);
+            current =current.next;
+            position++;
+        }
+        System.out.println("Waiting requests: " + size);
+    }
 }
