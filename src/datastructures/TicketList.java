@@ -105,4 +105,18 @@ public class TicketList {
         }
         return null;
     }
+
+    /*prints all tickets in list */
+    public void printList() {
+        if (head == null) {
+            System.out.println("There are no active reservation.");
+            return;
+        }
+        Node current =head;
+        while (current != null) {
+            System.out.println(current.data);
+            current =current.next;
+        }
+        System.out.println("Total reservations: " + size);
+    }
 }
