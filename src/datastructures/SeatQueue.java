@@ -29,4 +29,20 @@ public class SeatQueue {
     public boolean isEmpty() {
         return front == null;
     }
+
+    /*adds new request to rear of queue */
+    public void enqueue(SeatRequest request) {
+        if (request == null) {
+            return;
+        }
+        Node newNode = new Node(request);
+        if (rear == null) {
+            front =newNode;
+            rear =newNode;
+        } else {
+            rear.next =newNode;
+            rear =newNode;
+        }
+        size++;
+    }
 }
