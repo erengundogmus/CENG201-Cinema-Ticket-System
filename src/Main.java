@@ -1,4 +1,6 @@
+import datastructures.SeatQueue;
 import datastructures.TicketList;
+import model.SeatRequest;
 import model.Ticket;
 
 /*test scenarios of each task*/
@@ -6,6 +8,8 @@ public class Main {
 
     public static void main(String[] args) {
         runTask1();
+        System.out.println();
+        runTask2();
     }
 
     /*task 1:add 5 tickets, remove one, search one and print the final list*/
@@ -49,5 +53,34 @@ public class Main {
         System.out.println("============================================================");
         System.out.println(title);
         System.out.println("============================================================");
+    }
+
+    /* task2:add 8 seat requests, process 3 of them and print remaining queue*/
+    private static void runTask2() {
+        printHeader("TASK 2 - Seat Waiting Queue (Queue)");
+
+        SeatQueue queue = new SeatQueue();
+        queue.enqueue(new SeatRequest(201, "LOTR", 1001));
+        queue.enqueue(new SeatRequest(202, "Interstellar", 1002));
+        queue.enqueue(new SeatRequest(203, "Oppenheimer", 1003));
+        queue.enqueue(new SeatRequest(204, "LOTR", 1004));
+        queue.enqueue(new SeatRequest(205, "Dune: Part Two", 1005));
+        queue.enqueue(new SeatRequest(206, "The Batman", 1006));
+        queue.enqueue(new SeatRequest(207, "Interstellar", 1007));
+        queue.enqueue(new SeatRequest(208, "LOTR", 1008));
+
+        System.out.println("8 seat requests added:");
+        queue.printQueue();
+
+
+        /*the first three customers fifo */
+        System.out.println("\nProcessing 3 requests...");
+        for (int i =0; i <3; i++) {
+            SeatRequest processed =queue.dequeue();
+            System.out.println("Processed -> " + processed);
+        }
+
+        System.out.println("\nRemaining queue:");
+        queue.printQueue();
     }
 }
