@@ -46,7 +46,7 @@ public class SeatQueue {
         size++;
     }
 
-    
+
     /* removea and returns the first request*/
     public SeatRequest dequeue() {
         if (front == null) {
@@ -60,5 +60,10 @@ public class SeatQueue {
 
         size--;
         return first;
+    }
+
+    /*How many requests are in queue*/
+    public int size() {
+        return size;
     }
 }
