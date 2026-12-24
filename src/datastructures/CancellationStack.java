@@ -46,4 +46,15 @@ public class CancellationStack {
         top =newNode;
         size++;
     }
+
+    /*remove a record on top,return null if empty*/
+    public CancellationRecord pop() {
+        if (top == null) {
+            return null;
+        }
+        CancellationRecord removed =top.data;
+        top =top.next;
+        size--;
+        return removed;
+    }
 }
