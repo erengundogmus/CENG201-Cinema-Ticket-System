@@ -62,8 +62,24 @@ public class CancellationStack {
     public CancellationRecord peek() {
         if (top == null) {
             return null;
-            
+
         }
         return top.data;
+    }
+
+    
+    /* print all records,top to bottom, last cancellation is first*/
+    public void printStack() {
+        if (top == null) {
+            System.out.println("There are no cancellation records.");
+            return;
+
+        }
+        Node current =top;
+        while (current != null) {
+            System.out.println(current.data);
+            current =current.next;
+        }
+        System.out.println("Cancellation records: " + size);
     }
 }
