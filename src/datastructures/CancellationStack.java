@@ -57,4 +57,13 @@ public class CancellationStack {
         size--;
         return removed;
     }
+
+    /* return most recent record without removee*/
+    public CancellationRecord peek() {
+        if (top == null) {
+            return null;
+            
+        }
+        return top.data;
+    }
 }
