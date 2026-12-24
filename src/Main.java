@@ -1,5 +1,7 @@
+import datastructures.CancellationStack;
 import datastructures.SeatQueue;
 import datastructures.TicketList;
+import model.CancellationRecord;
 import model.SeatRequest;
 import model.Ticket;
 
@@ -10,6 +12,8 @@ public class Main {
         runTask1();
         System.out.println();
         runTask2();
+        System.out.println();
+        runTask3();
     }
 
     /*task 1:add 5 tickets, remove one, search one and print the final list*/
@@ -82,5 +86,32 @@ public class Main {
 
         System.out.println("\nRemaining queue:");
         queue.printQueue();
+    }
+
+    /*task 3:Add 5 cancellation records,pop 2 of them and print remainin stack*/
+    private static void runTask3() {
+        printHeader("TASK 3 - Cancelled Ticket Stack (Stack)");
+
+        CancellationStack cancellations = new CancellationStack();
+        cancellations.push(new CancellationRecord(101, "Eren Gündoğmuş", 3001));
+        cancellations.push(new CancellationRecord(102, "Sümeyra ŞANLI", 3002));
+        cancellations.push(new CancellationRecord(103, "Korhan Kuş", 3003));
+        cancellations.push(new CancellationRecord(104, "İrem Şanlı", 3004));
+        cancellations.push(new CancellationRecord(105, "Ali Veli", 3005));
+
+        System.out.println("5 cancellation records added:");
+        cancellations.printStack();
+
+
+        System.out.println("\nMost recent cancellation (peek) -> " + cancellations.peek());
+
+        /* last two cancellations are taken out first as lifo logic*/
+        System.out.println("\nProcessing 2 records...");
+        for (int i = 0; i < 2; i++) {
+            CancellationRecord processed = cancellations.pop();
+            System.out.println("Popped -> " + processed);
+        }
+        System.out.println("\nRemaining stack:");
+        cancellations.printStack();
     }
 }
