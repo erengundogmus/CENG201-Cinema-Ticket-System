@@ -33,4 +33,17 @@ public class CancellationStack {
     public boolean isEmpty() {
         return top ==null;
     }
+
+    /*adding new cancellation record too top at stack*/
+    public void push(CancellationRecord record) {
+       
+        if (record == null) {
+            return;
+        }
+
+        Node newNode =new Node(record);
+        newNode.next =top;
+        top =newNode;
+        size++;
+    }
 }
