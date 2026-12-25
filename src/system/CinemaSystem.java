@@ -68,4 +68,22 @@ public class CinemaSystem {
         System.out.println("Customer " + request.getCustomerId() + " got a seat -> " + newTicket);
         return newTicket;
     }
+
+    /*print active ticket reservations with linked list*/
+    public void printTickets() {
+        System.out.println("--- Active Tickets (Linked List) ---");
+        tickets.printList();
+    }
+
+    /*print the customers waiting for a seat as queue */
+    public void printSeatQueue() {
+        System.out.println("--- Seat Waiting Queue (Queue) ---");
+        seatQueue.printQueue();
+    }
+
+    /*prints the cancellation history as stack (most recent first)*/
+    public void printCancellations() {
+        System.out.println("--- Cancellation Records (Stack) ---");
+        cancellations.printStack();
+    }
 }
