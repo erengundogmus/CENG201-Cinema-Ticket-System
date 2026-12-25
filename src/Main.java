@@ -4,6 +4,7 @@ import datastructures.TicketList;
 import model.CancellationRecord;
 import model.SeatRequest;
 import model.Ticket;
+import system.CinemaSystem;
 
 /*test scenarios of each task*/
 public class Main {
@@ -14,6 +15,8 @@ public class Main {
         runTask2();
         System.out.println();
         runTask3();
+        System.out.println();
+        runTask4();
     }
 
     /*task 1:add 5 tickets, remove one, search one and print the final list*/
@@ -113,5 +116,54 @@ public class Main {
         }
         System.out.println("\nRemaining stack:");
         cancellations.printStack();
+    }
+
+    /*task 4:tickets, waiting queue and cancellations work together in one*/
+    private static void runTask4() {
+        printHeader("TASK 4 - Integrated Cinema Management System");
+
+        CinemaSystem cinema = new CinemaSystem();
+
+        cinema.addTicket(new Ticket(301, "Eren Gündoğmuş", "LOTR", "A12", "20:15"));
+        cinema.addTicket(new Ticket(302, "Sümeyra ŞANLI", "Interstellar", "B05", "14:30"));
+        cinema.addTicket(new Ticket(303, "Korhan Kuş", "Oppenheimer", "C21", "18:00"));
+        cinema.addTicket(new Ticket(304, "İrem Şanlı", "Dune: Part Two", "A07", "11:45"));
+        cinema.addTicket(new Ticket(305, "Ali Veli", "The Batman", "D14", "22:30"));
+        cinema.addTicket(new Ticket(306, "Ayşe Demir", "LOTR", "A13", "20:15"));
+        cinema.addTicket(new Ticket(307, "Mehmet Yıldız", "Interstellar", "B06", "14:30"));
+        cinema.addTicket(new Ticket(308, "Zeynep Kaya", "Inception", "E03", "16:00"));
+        cinema.addTicket(new Ticket(309, "Can Öztürk", "Oppenheimer", "C22", "18:00"));
+        cinema.addTicket(new Ticket(310, "Elif Arslan", "Dune: Part Two", "A08", "11:45"));
+        System.out.println("10 tickets added:");
+        cinema.printTickets();
+
+
+        cinema.addSeatRequest(new SeatRequest(401, "LOTR", 4001));
+        cinema.addSeatRequest(new SeatRequest(402, "Inception", 4002));
+        cinema.addSeatRequest(new SeatRequest(403, "The Batman", 4003));
+        cinema.addSeatRequest(new SeatRequest(404, "Interstellar", 4004));
+        cinema.addSeatRequest(new SeatRequest(405, "Dune: Part Two", 4005));
+        System.out.println("\n5 seat requests added:");
+        cinema.printSeatQueue();
+
+        /* each cancellation goes on the stack and tickets leave active list*/
+        System.out.println("\nAdding 2 cancellation records...");
+        Ticket cancelled = cinema.addCancellationRecord(new CancellationRecord(306, "Ayşe Demir", 5001));
+        System.out.println("Cancelled -> " + cancelled);
+        cancelled = cinema.addCancellationRecord(new CancellationRecord(309, "Can Öztürk", 5002));
+        System.out.println("Cancelled -> " + cancelled);
+
+        /* first four customers in the queue gets ticket fifth one waits*/
+        System.out.println("\nProcessing 4 seat requests...");
+        for (int i = 0; i < 4; i++) {
+            cinema.processWaitingCustomer();
+        }
+
+        
+        System.out.println("\nFinal system state:");
+        cinema.printSystemState();
+
+        System.out.println();
+        cinema.sortAndPrintTickets();
     }
 }
