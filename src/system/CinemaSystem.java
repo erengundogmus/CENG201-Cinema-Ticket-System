@@ -3,6 +3,7 @@ package system;
 import datastructures.CancellationStack;
 import datastructures.SeatQueue;
 import datastructures.TicketList;
+import model.CancellationRecord;
 import model.SeatRequest;
 import model.Ticket;
 
@@ -29,5 +30,11 @@ public class CinemaSystem {
     /*adds a customer to end of seat waiting queue*/
     public void addSeatRequest(SeatRequest request) {
         seatQueue.enqueue(request);
+    }
+
+    /*saves cancelllation on the stack and removes that ticket from active reservations,returns the removed ticket*/
+    public Ticket addCancellationRecord(CancellationRecord record) {
+        cancellations.push(record);
+        return tickets.removeTicket(record.getTicketId());
     }
 }
