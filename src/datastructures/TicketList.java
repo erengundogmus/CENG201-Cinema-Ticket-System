@@ -119,4 +119,16 @@ public class TicketList {
         }
         System.out.println("Total reservations: " + size);
     }
+
+    /* returns the first ticket for given movie,returns null if there is no ticket exists*/
+    public Ticket findTicketByMovie(String movieName) {
+        Node current =head;
+        while (current != null) {
+            if (current.data.getMovieName().equals(movieName)) {
+                return current.data;
+            }
+            current =current.next;
+        }
+        return null;
+    }
 }
