@@ -86,4 +86,14 @@ public class CinemaSystem {
         System.out.println("--- Cancellation Records (Stack) ---");
         cancellations.printStack();
     }
+
+
+    /*printing all system state*/
+    public void printSystemState() {
+        printTickets();
+        System.out.println();
+        printSeatQueue();
+        System.out.println();
+        printCancellations();
+    }
 }
