@@ -15,6 +15,10 @@ public class CinemaSystem {
     private SeatQueue seatQueue;
     private CancellationStack cancellations;
 
+    /*id and seat counters for tickets given to customers from the waiting queue */
+    private int nextTicketId = 901;
+    private int nextSeatNumber = 1;
+
 
     public CinemaSystem() {
         tickets = new TicketList();
@@ -36,5 +40,32 @@ public class CinemaSystem {
     public Ticket addCancellationRecord(CancellationRecord record) {
         cancellations.push(record);
         return tickets.removeTicket(record.getTicketId());
+    }
+
+    /*Takes the first customer from the waiting queue and gives them a new ticket for same movie.*/
+    public Ticket processWaitingCustomer() {
+        SeatRequest request =seatQueue.dequeue();
+        if (request == null) {
+            System.out.println("There are no waiting customers.");
+            return null;
+        }
+
+
+
+        Ticket sameMovie = tickets.findTicketByMovie(request.getMovieName());
+        if (sameMovie == null) {
+            System.out.println("Customer " + request.getCustomerId() + " left the queue, there is no show for "
+                    + request.getMovieName() + ".");
+            return null;
+        }
+
+
+        Ticket newTicket = new Ticket(nextTicketId, "Customer " + request.getCustomerId(),
+                request.getMovieName(), "W" + nextSeatNumber, sameMovie.getShowTime());
+        nextTicketId++;
+        nextSeatNumber++;
+        tickets.addTicket(newTicket);
+        System.out.println("Customer " + request.getCustomerId() + " got a seat -> " + newTicket);
+        return newTicket;
     }
 }
