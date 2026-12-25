@@ -131,4 +131,43 @@ public class TicketList {
         }
         return null;
     }
+
+    /*sorting the tickets by show time with insertion sort */
+    public void sortByShowTime() {
+        if (head == null || head.next == null) {
+            return;
+        }
+
+        Node sorted =null;
+        Node current =head;
+        while (current != null) {
+            Node next =current.next;
+
+
+            /* goes to front if it's earlier than the first sorted ticket */
+            if (sorted == null || current.data.getShowTime().compareTo(sorted.data.getShowTime()) < 0) {
+                current.next = sorted;
+                sorted = current;
+            
+            } else {
+                /* otherwise walk until the next ticket is later */
+                Node search =sorted;
+                while (search.next != null
+                        && search.next.data.getShowTime().compareTo(current.data.getShowTime()) <= 0) {
+                    search =search.next;
+                }
+                current.next =search.next;
+                search.next =current;
+            }
+            current =next;
+        }
+
+
+        /*the sorted chain becomes list*/
+        head =sorted;
+        tail =head;
+        while (tail.next != null) {
+            tail =tail.next;
+        }
+    }
 }
