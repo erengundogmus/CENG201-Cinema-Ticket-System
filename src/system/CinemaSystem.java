@@ -96,4 +96,11 @@ public class CinemaSystem {
         System.out.println();
         printCancellations();
     }
+
+    /*sorting active tickets by showtime*/
+    public void sortAndPrintTickets() {
+        tickets.sortByShowTime();
+        System.out.println("--- Tickets Sorted by Show Time (Insertion Sort) ---");
+        tickets.printList();
+    }
 }
