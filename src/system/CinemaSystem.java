@@ -103,4 +103,9 @@ public class CinemaSystem {
         System.out.println("--- Tickets Sorted by Show Time (Insertion Sort) ---");
         tickets.printList();
     }
+
+    /*find an active ticket by ıd*/
+    public Ticket findTicket(int id) {
+        return tickets.findTicket(id);
+    }
 }
