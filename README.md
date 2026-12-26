@@ -8,3 +8,11 @@ Linked List: active ticket reservations
 Queue: customers waiting for an available seat
 Stack: cancelled ticket records (LIFO)
 Sorting: tickets ordered by show time
+
+The code is in the src folder. The model folder has the Ticket, SeatRequest and CancellationRecord classes. The datastructures folder has TicketList, SeatQueue and CancellationStack, and all three are built with linked nodes. The system folder has CinemaSystem, which uses these three structures together and sorts the tickets by show time with insertion sort.
+
+Task 1 is in TicketList, Task 2 is in SeatQueue, Task 3 is in CancellationStack and Task 4 is in CinemaSystem. Main.java runs the test scenarios of all four tasks one after another.
+
+To run the project in VS Code, open the project folder, open src/Main.java and click Run. To run it from a terminal, go to the project folder and use these two commands:
+javac -d bin -sourcepath src src/Main.java
+java -cp bin Main
