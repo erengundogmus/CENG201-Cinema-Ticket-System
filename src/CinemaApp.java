@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import model.Ticket;
 import system.CinemaSystem;
 
 /*interactive console menu */
@@ -17,6 +18,9 @@ public class CinemaApp {
                 case 0:
                     running =false;
                     System.out.println("Goodbye!");
+                    break;
+                case 1:
+                    addTicket();
                     break;
                 default:
                     System.out.println("Invalid option, please try again.");
@@ -54,6 +58,51 @@ public class CinemaApp {
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a number.");
             }
+        }
+    }
+
+    /* getting the ticket detail,add ticket to sysstem */
+    private static void addTicket() {
+        int id = readInt("Ticket id: ");
+        if (cinema.findTicket(id) != null) {
+            System.out.println("A ticket with id " + id + " already exists.");
+            return;
+        }
+        String name =readText("Customer name: ");
+        String movie=readText("Movie name: ");
+        String seat =readText("Seat number (e.g. A21): ").toUpperCase();
+        String showTime =readShowTime("Show time (HH:mm): ");
+
+        Ticket ticket = new Ticket(id, name, movie, seat, showTime);
+        cinema.addTicket(ticket);
+        System.out.println("Added -> " + ticket);
+    }
+
+    /*reads a line of text and asks again if it is empty */
+    private static String readText(String message) {
+        while (true) {
+            
+            System.out.print(message);
+            if (!scanner.hasNextLine()) {
+                return "";
+            }
+            
+            String line = scanner.nextLine().trim();
+            if (!line.isEmpty()) {
+                return line;
+            }
+            System.out.println("This field cannot be empty.");
+        }
+    }
+
+    /*show time and only accepts the same format*/
+    private static String readShowTime(String message) {
+        while (true) {
+            String time = readText(message);
+            if (time.isEmpty() || time.matches("([01][0-9]|2[0-3]):[0-5][0-9]")) {
+                return time;
+            }
+            System.out.println("Please use the HH:mm format, for example 09:30 or 21:15.");
         }
     }
 }
