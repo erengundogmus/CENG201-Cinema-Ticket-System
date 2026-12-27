@@ -1,0 +1,151 @@
+This is the console output of Main.java for Tasks 1 to 4.
+
+============================================================
+TASK 1 - Ticket Reservation List (Linked List)
+============================================================
+5 tickets added:
+Ticket 101: Eren Gündoğmuş, LOTR, seat A12, 14:30
+Ticket 102: Sümeyra ŞANLI, Interstellar, seat B05, 17:00
+Ticket 103: Korhan Kuş, Oppenheimer, seat C21, 20:15
+Ticket 104: İrem Şanlı, Dune: Part Two, seat A07, 16:45
+Ticket 105: Ali Veli, The Batman, seat D14, 21:30
+Total reservations: 5
+
+Removing ticket 103...
+Removed -> Ticket 103: Korhan Kuş, Oppenheimer, seat C21, 20:15
+
+Searching for ticket 104...
+Found -> Ticket 104: İrem Şanlı, Dune: Part Two, seat A07, 16:45
+
+Final list:
+Ticket 101: Eren Gündoğmuş, LOTR, seat A12, 14:30
+Ticket 102: Sümeyra ŞANLI, Interstellar, seat B05, 17:00
+Ticket 104: İrem Şanlı, Dune: Part Two, seat A07, 16:45
+Ticket 105: Ali Veli, The Batman, seat D14, 21:30
+Total reservations: 4
+
+============================================================
+TASK 2 - Seat Waiting Queue (Queue)
+============================================================
+8 seat requests added:
+1. Request: customer 201, LOTR, requested at 1001
+2. Request: customer 202, Interstellar, requested at 1002
+3. Request: customer 203, Oppenheimer, requested at 1003
+4. Request: customer 204, LOTR, requested at 1004
+5. Request: customer 205, Dune: Part Two, requested at 1005
+6. Request: customer 206, The Batman, requested at 1006
+7. Request: customer 207, Interstellar, requested at 1007
+8. Request: customer 208, LOTR, requested at 1008
+Waiting requests: 8
+
+Processing 3 requests...
+Processed -> Request: customer 201, LOTR, requested at 1001
+Processed -> Request: customer 202, Interstellar, requested at 1002
+Processed -> Request: customer 203, Oppenheimer, requested at 1003
+
+Remaining queue:
+1. Request: customer 204, LOTR, requested at 1004
+2. Request: customer 205, Dune: Part Two, requested at 1005
+3. Request: customer 206, The Batman, requested at 1006
+4. Request: customer 207, Interstellar, requested at 1007
+5. Request: customer 208, LOTR, requested at 1008
+Waiting requests: 5
+
+============================================================
+TASK 3 - Cancelled Ticket Stack (Stack)
+============================================================
+5 cancellation records added:
+Cancelled ticket 105: Ali Veli, cancelled at 3005
+Cancelled ticket 104: İrem Şanlı, cancelled at 3004
+Cancelled ticket 103: Korhan Kuş, cancelled at 3003
+Cancelled ticket 102: Sümeyra ŞANLI, cancelled at 3002
+Cancelled ticket 101: Eren Gündoğmuş, cancelled at 3001
+Cancellation records: 5
+
+Most recent cancellation (peek) -> Cancelled ticket 105: Ali Veli, cancelled at 3005
+
+Processing 2 records...
+Popped -> Cancelled ticket 105: Ali Veli, cancelled at 3005
+Popped -> Cancelled ticket 104: İrem Şanlı, cancelled at 3004
+
+Remaining stack:
+Cancelled ticket 103: Korhan Kuş, cancelled at 3003
+Cancelled ticket 102: Sümeyra ŞANLI, cancelled at 3002
+Cancelled ticket 101: Eren Gündoğmuş, cancelled at 3001
+Cancellation records: 3
+
+============================================================
+TASK 4 - Integrated Cinema Management System
+============================================================
+10 tickets added:
+--- Active Tickets (Linked List) ---
+Ticket 301: Eren Gündoğmuş, LOTR, seat A12, 20:15
+Ticket 302: Sümeyra ŞANLI, Interstellar, seat B05, 14:30
+Ticket 303: Korhan Kuş, Oppenheimer, seat C21, 18:00
+Ticket 304: İrem Şanlı, Dune: Part Two, seat A07, 11:45
+Ticket 305: Ali Veli, The Batman, seat D14, 22:30
+Ticket 306: Ayşe Demir, LOTR, seat A13, 20:15
+Ticket 307: Mehmet Yıldız, Interstellar, seat B06, 14:30
+Ticket 308: Zeynep Kaya, Inception, seat E03, 16:00
+Ticket 309: Can Öztürk, Oppenheimer, seat C22, 18:00
+Ticket 310: Elif Arslan, Dune: Part Two, seat A08, 11:45
+Total reservations: 10
+
+5 seat requests added:
+--- Seat Waiting Queue (Queue) ---
+1. Request: customer 401, LOTR, requested at 4001
+2. Request: customer 402, Inception, requested at 4002
+3. Request: customer 403, The Batman, requested at 4003
+4. Request: customer 404, Interstellar, requested at 4004
+5. Request: customer 405, Dune: Part Two, requested at 4005
+Waiting requests: 5
+
+Adding 2 cancellation records...
+Cancelled -> Ticket 306: Ayşe Demir, LOTR, seat A13, 20:15
+Cancelled -> Ticket 309: Can Öztürk, Oppenheimer, seat C22, 18:00
+
+Processing 4 seat requests...
+Customer 401 got a seat -> Ticket 901: Customer 401, LOTR, seat W1, 20:15
+Customer 402 got a seat -> Ticket 902: Customer 402, Inception, seat W2, 16:00
+Customer 403 got a seat -> Ticket 903: Customer 403, The Batman, seat W3, 22:30
+Customer 404 got a seat -> Ticket 904: Customer 404, Interstellar, seat W4, 14:30
+
+Final system state:
+--- Active Tickets (Linked List) ---
+Ticket 301: Eren Gündoğmuş, LOTR, seat A12, 20:15
+Ticket 302: Sümeyra ŞANLI, Interstellar, seat B05, 14:30
+Ticket 303: Korhan Kuş, Oppenheimer, seat C21, 18:00
+Ticket 304: İrem Şanlı, Dune: Part Two, seat A07, 11:45
+Ticket 305: Ali Veli, The Batman, seat D14, 22:30
+Ticket 307: Mehmet Yıldız, Interstellar, seat B06, 14:30
+Ticket 308: Zeynep Kaya, Inception, seat E03, 16:00
+Ticket 310: Elif Arslan, Dune: Part Two, seat A08, 11:45
+Ticket 901: Customer 401, LOTR, seat W1, 20:15
+Ticket 902: Customer 402, Inception, seat W2, 16:00
+Ticket 903: Customer 403, The Batman, seat W3, 22:30
+Ticket 904: Customer 404, Interstellar, seat W4, 14:30
+Total reservations: 12
+
+--- Seat Waiting Queue (Queue) ---
+1. Request: customer 405, Dune: Part Two, requested at 4005
+Waiting requests: 1
+
+--- Cancellation Records (Stack) ---
+Cancelled ticket 309: Can Öztürk, cancelled at 5002
+Cancelled ticket 306: Ayşe Demir, cancelled at 5001
+Cancellation records: 2
+
+--- Tickets Sorted by Show Time (Insertion Sort) ---
+Ticket 304: İrem Şanlı, Dune: Part Two, seat A07, 11:45
+Ticket 310: Elif Arslan, Dune: Part Two, seat A08, 11:45
+Ticket 302: Sümeyra ŞANLI, Interstellar, seat B05, 14:30
+Ticket 307: Mehmet Yıldız, Interstellar, seat B06, 14:30
+Ticket 904: Customer 404, Interstellar, seat W4, 14:30
+Ticket 308: Zeynep Kaya, Inception, seat E03, 16:00
+Ticket 902: Customer 402, Inception, seat W2, 16:00
+Ticket 303: Korhan Kuş, Oppenheimer, seat C21, 18:00
+Ticket 301: Eren Gündoğmuş, LOTR, seat A12, 20:15
+Ticket 901: Customer 401, LOTR, seat W1, 20:15
+Ticket 305: Ali Veli, The Batman, seat D14, 22:30
+Ticket 903: Customer 403, The Batman, seat W3, 22:30
+Total reservations: 12
