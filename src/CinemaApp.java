@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import model.CancellationRecord;
+import model.SeatRequest;
 import model.Ticket;
 import system.CinemaSystem;
 
@@ -25,6 +26,12 @@ public class CinemaApp {
                     break;
                 case 2:
                     cancelTicket();
+                    break;
+                case 3:
+                    addWaitingCustomer();
+                    break;
+                case 4:
+                    cinema.processWaitingCustomer();
                     break;
                 default:
                     System.out.println("Invalid option, please try again.");
@@ -122,5 +129,13 @@ public class CinemaApp {
         CancellationRecord record = new CancellationRecord(id, ticket.getCustomerName(), System.currentTimeMillis());
         cinema.addCancellationRecord(record);
         System.out.println("Cancelled -> " + ticket);
+    }
+
+    /* add customer who wants a seat at the end of the wait queue */
+    private static void addWaitingCustomer() {
+        int customerId =readInt("Customer id: ");
+        String movie =readText("Movie name: ");
+        cinema.addSeatRequest(new SeatRequest(customerId, movie, System.currentTimeMillis()));
+        System.out.println("Customer " + customerId + " is now waiting for a seat in " + movie + ".");
     }
 }
