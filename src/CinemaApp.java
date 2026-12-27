@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import model.CancellationRecord;
 import model.Ticket;
 import system.CinemaSystem;
 
@@ -21,6 +22,9 @@ public class CinemaApp {
                     break;
                 case 1:
                     addTicket();
+                    break;
+                case 2:
+                    cancelTicket();
                     break;
                 default:
                     System.out.println("Invalid option, please try again.");
@@ -104,5 +108,19 @@ public class CinemaApp {
             }
             System.out.println("Please use the HH:mm format, for example 09:30 or 21:15.");
         }
+    }
+
+    /*this code block used for canceling a ticket by id*/
+    private static void cancelTicket() {
+        int id = readInt("Ticket id to cancel: ");
+        Ticket ticket = cinema.findTicket(id);
+        if (ticket == null) {
+            System.out.println("There is no active ticket with id " + id + ".");
+            return;
+        }
+
+        CancellationRecord record = new CancellationRecord(id, ticket.getCustomerName(), System.currentTimeMillis());
+        cinema.addCancellationRecord(record);
+        System.out.println("Cancelled -> " + ticket);
     }
 }
