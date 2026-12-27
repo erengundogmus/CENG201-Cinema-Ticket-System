@@ -16,3 +16,7 @@ Task 1 is in TicketList, Task 2 is in SeatQueue, Task 3 is in CancellationStack 
 To run the project in VS Code, open the project folder, open src/Main.java and click Run. To run it from a terminal, go to the project folder and use these two commands:
 javac -d bin -sourcepath src src/Main.java
 java -cp bin Main
+
+There is also an interactive console menu in src/CinemaApp.java as an extra feature. It lets the user add and cancel tickets, add customers to the waiting queue, process the next waiting customer, see the whole system state and sort the tickets by show time. To start it, open src/CinemaApp.java and click Run, or use these commands:
+javac -d bin -sourcepath src src/CinemaApp.java
+java -cp bin CinemaApp
