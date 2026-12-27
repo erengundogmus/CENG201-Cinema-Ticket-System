@@ -33,6 +33,12 @@ public class CinemaApp {
                 case 4:
                     cinema.processWaitingCustomer();
                     break;
+                case 5:
+                    cinema.printSystemState();
+                    break;
+                case 6:
+                    cinema.sortAndPrintTickets();
+                    break;
                 default:
                     System.out.println("Invalid option, please try again.");
             }
